@@ -32,6 +32,22 @@ export const MUTATION_TYPES = [
     tooltip: "Remove a cookie from the request",
   },
   {
+    label: "Query Param: Set",
+    value: "QueryParamReplace",
+    tooltip:
+      "Replace a query parameter in the request. If parameter does not exist, it will be added.",
+  },
+  {
+    label: "Query Param: Add",
+    value: "QueryParamAdd",
+    tooltip: "Add a query parameter to the request",
+  },
+  {
+    label: "Query Param: Remove",
+    value: "QueryParamRemove",
+    tooltip: "Remove a query parameter from the request",
+  },
+  {
     label: "Match and Replace",
     value: "RawMatchAndReplace",
     tooltip: "Match a pattern in the request and replace it with a value",

@@ -39,12 +39,12 @@ importers:
         specifier: workspace:*
         version: link:../shared
       ts-http-forge:
-        specifier: 0.1.3
-        version: 0.1.3
+        specifier: 0.1.5
+        version: 0.1.5
     devDependencies:
       '@caido/sdk-backend':
-        specifier: 0.53.1
-        version: 0.53.1
+        specifier: 0.54.1
+        version: 0.54.1
 
   packages/frontend:
     dependencies:
@@ -68,11 +68,11 @@ importers:
         version: 3.5.24(typescript@5.5.4)
     devDependencies:
       '@caido/sdk-backend':
-        specifier: 0.53.1
-        version: 0.53.1
+        specifier: 0.54.1
+        version: 0.54.1
       '@caido/sdk-frontend':
-        specifier: 0.53.0
-        version: 0.53.0(@ai-sdk/provider@2.0.0)(@codemirror/state@6.5.2)(@codemirror/view@6.38.6)(vue@3.5.24(typescript@5.5.4))
+        specifier: 0.54.1
+        version: 0.54.1(@ai-sdk/provider@2.0.0)(@codemirror/state@6.5.2)(@codemirror/view@6.38.6)(vue@3.5.24(typescript@5.5.4))
       '@codemirror/view':
         specifier: 6.38.6
         version: 6.38.6
@@ -135,14 +135,14 @@ packages:
     peerDependencies:
       primevue: 4.1.0
 
-  '@caido/quickjs-types@0.22.0':
-    resolution: {integrity: sha512-F+ABkFbl+SlASZxUHvgT5TIWhjykBM6mQT1nM3EtK0CuKzE4KRFet90bZ+Y9xO+0RfD4MljUH4o1ErC5bFIWUw==}
+  '@caido/quickjs-types@0.24.0':
+    resolution: {integrity: sha512-BKkvkVbaZtm9b3qp2R0T4gp0dExstuExIlRaKQSnC5RgATsR+mEQUU0TK8oFjJwCCQsdVoSkQGnDnK8XeaCfHA==}
 
-  '@caido/sdk-backend@0.53.1':
-    resolution: {integrity: sha512-u5/QLscZ9qX9dBMU8W989T/AdSM0puLQ+v7iqjboOSwCfFqKtrnxPZN5xkXjamVebvyH24q4NCR2j4BoyBpKEw==}
+  '@caido/sdk-backend@0.54.1':
+    resolution: {integrity: sha512-YNIKIYYINMl5e6fdcITB+50LPjLw+m1B6PAKDOTcdNo+KIbYliQqzJptsQiz/vggcnuWmirablWwR+vRB4ohqA==}
 
-  '@caido/sdk-frontend@0.53.0':
-    resolution: {integrity: sha512-6+WxmVuNue1lk2xh1mJR3Iau4mBhjLU9C9+eXTn1XDu+EUmS54JJ5I8sCTnyzuADTcaYFoAvYRSB9lgxL76mYw==}
+  '@caido/sdk-frontend@0.54.1':
+    resolution: {integrity: sha512-juLWVTTAb8Klcyafs1t8M4hhD9gNNDsm9XnMMEW3GO96upW/JIZjRZH3IHbD5CL4ihvjL34BznHKHm2P3ZG3aw==}
     peerDependencies:
       '@ai-sdk/provider': ^2.0.0
       '@codemirror/state': ^6.0.0
@@ -2245,8 +2245,8 @@ packages:
     peerDependencies:
       typescript: '>=4.8.4'
 
-  ts-http-forge@0.1.3:
-    resolution: {integrity: sha512-gtQ9H249QUm4AOnHMHi9V/9fz0/Heav8KHtK90wLCMk7FYWaJBQMX/515KN2DYzb+8V9mH3d0YK//9DEPBvGDA==}
+  ts-http-forge@0.1.5:
+    resolution: {integrity: sha512-Z65WNvaxRfIy/WNa09Kv9hP3/1tvPZdcnUfM9YmV1+IpZ3N4ugV/hxPTQ3cVMUWacoz+Jumd2A3jWArxxuG4ng==}
 
   ts-interface-checker@0.1.13:
     resolution: {integrity: sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==}
@@ -2566,14 +2566,14 @@ snapshots:
     dependencies:
       primevue: 4.1.0(vue@3.5.24(typescript@5.5.4))
 
-  '@caido/quickjs-types@0.22.0': {}
+  '@caido/quickjs-types@0.24.0': {}
 
-  '@caido/sdk-backend@0.53.1':
+  '@caido/sdk-backend@0.54.1':
     dependencies:
-      '@caido/quickjs-types': 0.22.0
+      '@caido/quickjs-types': 0.24.0
       '@caido/sdk-shared': 0.1.1
 
-  '@caido/sdk-frontend@0.53.0(@ai-sdk/provider@2.0.0)(@codemirror/state@6.5.2)(@codemirror/view@6.38.6)(vue@3.5.24(typescript@5.5.4))':
+  '@caido/sdk-frontend@0.54.1(@ai-sdk/provider@2.0.0)(@codemirror/state@6.5.2)(@codemirror/view@6.38.6)(vue@3.5.24(typescript@5.5.4))':
     dependencies:
       '@ai-sdk/provider': 2.0.0
       '@codemirror/state': 6.5.2
@@ -4822,7 +4822,7 @@ snapshots:
     dependencies:
       typescript: 5.5.4
 
-  ts-http-forge@0.1.3:
+  ts-http-forge@0.1.5:
     dependencies:
       cookie-es: 2.0.0
 

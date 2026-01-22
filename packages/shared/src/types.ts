@@ -39,6 +39,23 @@ export type RawMatchAndReplaceMutation = {
   regex: boolean;
 };
 
+export type QueryParamAddMutation = {
+  kind: "QueryParamAdd";
+  param: string;
+  value: string;
+};
+
+export type QueryParamRemoveMutation = {
+  kind: "QueryParamRemove";
+  param: string;
+};
+
+export type QueryParamReplaceMutation = {
+  kind: "QueryParamReplace";
+  param: string;
+  value: string;
+};
+
 export type Mutation =
   | HeaderAddMutation
   | HeaderRemoveMutation
@@ -46,6 +63,9 @@ export type Mutation =
   | CookieAddMutation
   | CookieRemoveMutation
   | CookieReplaceMutation
+  | QueryParamAddMutation
+  | QueryParamRemoveMutation
+  | QueryParamReplaceMutation
   | RawMatchAndReplaceMutation;
 
 export type Profile = {
