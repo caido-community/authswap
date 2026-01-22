@@ -31,6 +31,15 @@ function applyMutation(forge: HttpForge, mutation: Mutation): HttpForge {
     case "CookieReplace":
       return forge.setCookie(mutation.cookie, mutation.value);
 
+    case "QueryParamAdd":
+      return forge.addQueryParam(mutation.param, mutation.value);
+
+    case "QueryParamRemove":
+      return forge.removeQueryParam(mutation.param);
+
+    case "QueryParamReplace":
+      return forge.upsertQueryParam(mutation.param, mutation.value);
+
     case "RawMatchAndReplace":
       return applyRawMatchAndReplace(forge, mutation);
   }

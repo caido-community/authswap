@@ -49,6 +49,16 @@ const { form, canAdd, add } = useCreateForm(props.onAdd);
       >
         <InputText v-model="form.cookie" placeholder="Cookie name" />
       </div>
+      <div
+        v-else-if="
+          form.kind === 'QueryParamAdd' ||
+          form.kind === 'QueryParamRemove' ||
+          form.kind === 'QueryParamReplace'
+        "
+        class="flex flex-col gap-2 flex-1"
+      >
+        <InputText v-model="form.param" placeholder="Parameter name" />
+      </div>
       <div v-else class="flex flex-col gap-2 flex-1">
         <InputText v-model="form.header" placeholder="Header name" />
       </div>
@@ -59,7 +69,9 @@ const { form, canAdd, add } = useCreateForm(props.onAdd);
             v-model="form.value"
             placeholder="Value"
             :disabled="
-              form.kind === 'HeaderRemove' || form.kind === 'CookieRemove'
+              form.kind === 'HeaderRemove' ||
+              form.kind === 'CookieRemove' ||
+              form.kind === 'QueryParamRemove'
             "
             class="flex-1"
           />

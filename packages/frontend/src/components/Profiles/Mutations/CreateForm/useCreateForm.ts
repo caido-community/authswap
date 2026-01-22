@@ -5,6 +5,7 @@ type MutationInput = {
   kind: Mutation["kind"];
   header: string;
   cookie: string;
+  param: string;
   match: string;
   value: string;
   regex: boolean;
@@ -15,6 +16,7 @@ export const useCreateForm = (onAdd: (mutation: Mutation) => void) => {
     kind: "HeaderReplace",
     header: "",
     cookie: "",
+    param: "",
     match: "",
     value: "",
     regex: false,
@@ -35,8 +37,19 @@ export const useCreateForm = (onAdd: (mutation: Mutation) => void) => {
       return mutation.cookie !== "";
     }
 
+    if (mutation.kind === "QueryParamRemove") {
+      return mutation.param !== "";
+    }
+
     if (mutation.kind === "CookieAdd" || mutation.kind === "CookieReplace") {
       return mutation.cookie !== "" && mutation.value !== "";
+    }
+
+    if (
+      mutation.kind === "QueryParamAdd" ||
+      mutation.kind === "QueryParamReplace"
+    ) {
+      return mutation.param !== "" && mutation.value !== "";
     }
 
     return mutation.header !== "" && mutation.value !== "";
@@ -73,6 +86,20 @@ export const useCreateForm = (onAdd: (mutation: Mutation) => void) => {
         cookie: mutation.cookie,
         value: mutation.value,
       });
+    } else if (mutation.kind === "QueryParamRemove") {
+      onAdd({
+        kind: "QueryParamRemove",
+        param: mutation.param,
+      });
+    } else if (
+      mutation.kind === "QueryParamAdd" ||
+      mutation.kind === "QueryParamReplace"
+    ) {
+      onAdd({
+        kind: mutation.kind,
+        param: mutation.param,
+        value: mutation.value,
+      });
     } else {
       onAdd({
         kind: mutation.kind,
@@ -85,6 +112,7 @@ export const useCreateForm = (onAdd: (mutation: Mutation) => void) => {
       kind: "HeaderReplace",
       header: "",
       cookie: "",
+      param: "",
       match: "",
       value: "",
       regex: false,
