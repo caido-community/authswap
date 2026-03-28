@@ -73,7 +73,9 @@ const {
               v-if="
                 isEditing(index) &&
                 data.kind !== 'HeaderRemove' &&
-                data.kind !== 'CookieRemove'
+                data.kind !== 'CookieRemove' &&
+                data.kind !== 'QueryRemove' &&
+                data.kind !== 'BodyParamRemove'
               "
               :model-value="getValue(data)"
               autofocus

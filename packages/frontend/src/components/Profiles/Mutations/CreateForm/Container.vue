@@ -49,6 +49,18 @@ const { form, canAdd, add } = useCreateForm(props.onAdd);
       >
         <InputText v-model="form.cookie" placeholder="Cookie name" />
       </div>
+      <div
+        v-else-if="
+          form.kind === 'QueryAdd' ||
+          form.kind === 'QueryRemove' ||
+          form.kind === 'QueryReplace' ||
+          form.kind === 'BodyParamSet' ||
+          form.kind === 'BodyParamRemove'
+        "
+        class="flex flex-col gap-2 flex-1"
+      >
+        <InputText v-model="form.param" placeholder="Parameter name" />
+      </div>
       <div v-else class="flex flex-col gap-2 flex-1">
         <InputText v-model="form.header" placeholder="Header name" />
       </div>
@@ -59,10 +71,29 @@ const { form, canAdd, add } = useCreateForm(props.onAdd);
             v-model="form.value"
             placeholder="Value"
             :disabled="
-              form.kind === 'HeaderRemove' || form.kind === 'CookieRemove'
+              form.kind === 'HeaderRemove' ||
+              form.kind === 'CookieRemove' ||
+              form.kind === 'QueryRemove' ||
+              form.kind === 'BodyParamRemove'
             "
             class="flex-1"
           />
+          <div
+            v-if="form.kind === 'BodyParamSet'"
+            class="flex items-center gap-2 ml-3"
+          >
+            <Select
+              v-model="form.bodyType"
+              :options="[
+                { label: 'JSON', value: 'json' },
+                { label: 'URL-encoded', value: 'urlencoded' },
+              ]"
+              option-label="label"
+              option-value="value"
+              placeholder="Body type"
+              style="min-width: 140px"
+            />
+          </div>
           <div
             v-if="form.kind === 'RawMatchAndReplace'"
             class="flex items-center gap-2 ml-3"
