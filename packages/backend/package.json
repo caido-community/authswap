@@ -11,6 +11,6 @@
   },
   "dependencies": {
     "shared": "workspace:*",
-    "ts-http-forge": "0.1.3"
+    "ts-http-forge": "0.1.7"
   }
 }

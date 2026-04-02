@@ -32,6 +32,35 @@ export type CookieReplaceMutation = {
   value: string;
 };
 
+export type QueryAddMutation = {
+  kind: "QueryAdd";
+  param: string;
+  value: string;
+};
+
+export type QueryRemoveMutation = {
+  kind: "QueryRemove";
+  param: string;
+};
+
+export type QueryReplaceMutation = {
+  kind: "QueryReplace";
+  param: string;
+  value: string;
+};
+
+export type BodyParamSetMutation = {
+  kind: "BodyParamSet";
+  param: string;
+  value: string;
+  bodyType: "json" | "urlencoded";
+};
+
+export type BodyParamRemoveMutation = {
+  kind: "BodyParamRemove";
+  param: string;
+};
+
 export type RawMatchAndReplaceMutation = {
   kind: "RawMatchAndReplace";
   match: string;
@@ -46,6 +75,11 @@ export type Mutation =
   | CookieAddMutation
   | CookieRemoveMutation
   | CookieReplaceMutation
+  | QueryAddMutation
+  | QueryRemoveMutation
+  | QueryReplaceMutation
+  | BodyParamSetMutation
+  | BodyParamRemoveMutation
   | RawMatchAndReplaceMutation;
 
 export type Profile = {

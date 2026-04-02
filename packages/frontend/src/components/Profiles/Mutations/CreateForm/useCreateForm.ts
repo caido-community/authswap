@@ -5,9 +5,11 @@ type MutationInput = {
   kind: Mutation["kind"];
   header: string;
   cookie: string;
+  param: string;
   match: string;
   value: string;
   regex: boolean;
+  bodyType: "json" | "urlencoded";
 };
 
 export const useCreateForm = (onAdd: (mutation: Mutation) => void) => {
@@ -15,9 +17,11 @@ export const useCreateForm = (onAdd: (mutation: Mutation) => void) => {
     kind: "HeaderReplace",
     header: "",
     cookie: "",
+    param: "",
     match: "",
     value: "",
     regex: false,
+    bodyType: "json",
   });
 
   const canAdd = computed(() => {
@@ -35,8 +39,20 @@ export const useCreateForm = (onAdd: (mutation: Mutation) => void) => {
       return mutation.cookie !== "";
     }
 
+    if (mutation.kind === "QueryRemove" || mutation.kind === "BodyParamRemove") {
+      return mutation.param !== "";
+    }
+
     if (mutation.kind === "CookieAdd" || mutation.kind === "CookieReplace") {
       return mutation.cookie !== "" && mutation.value !== "";
+    }
+
+    if (
+      mutation.kind === "QueryAdd" ||
+      mutation.kind === "QueryReplace" ||
+      mutation.kind === "BodyParamSet"
+    ) {
+      return mutation.param !== "" && mutation.value !== "";
     }
 
     return mutation.header !== "" && mutation.value !== "";
@@ -57,6 +73,16 @@ export const useCreateForm = (onAdd: (mutation: Mutation) => void) => {
         kind: "CookieRemove",
         cookie: mutation.cookie,
       });
+    } else if (mutation.kind === "QueryRemove") {
+      onAdd({
+        kind: "QueryRemove",
+        param: mutation.param,
+      });
+    } else if (mutation.kind === "BodyParamRemove") {
+      onAdd({
+        kind: "BodyParamRemove",
+        param: mutation.param,
+      });
     } else if (mutation.kind === "RawMatchAndReplace") {
       onAdd({
         kind: "RawMatchAndReplace",
@@ -73,6 +99,22 @@ export const useCreateForm = (onAdd: (mutation: Mutation) => void) => {
         cookie: mutation.cookie,
         value: mutation.value,
       });
+    } else if (
+      mutation.kind === "QueryAdd" ||
+      mutation.kind === "QueryReplace"
+    ) {
+      onAdd({
+        kind: mutation.kind,
+        param: mutation.param,
+        value: mutation.value,
+      });
+    } else if (mutation.kind === "BodyParamSet") {
+      onAdd({
+        kind: "BodyParamSet",
+        param: mutation.param,
+        value: mutation.value,
+        bodyType: mutation.bodyType,
+      });
     } else {
       onAdd({
         kind: mutation.kind,
@@ -85,9 +127,11 @@ export const useCreateForm = (onAdd: (mutation: Mutation) => void) => {
       kind: "HeaderReplace",
       header: "",
       cookie: "",
+      param: "",
       match: "",
       value: "",
       regex: false,
+      bodyType: "json",
     };
   };
 

@@ -35,6 +35,14 @@ export const useMutationsTable = (
       mutation.kind === "CookieReplace"
     ) {
       mutation.cookie = value;
+    } else if (
+      mutation.kind === "QueryAdd" ||
+      mutation.kind === "QueryRemove" ||
+      mutation.kind === "QueryReplace" ||
+      mutation.kind === "BodyParamSet" ||
+      mutation.kind === "BodyParamRemove"
+    ) {
+      mutation.param = value;
     } else {
       mutation.header = value;
     }
@@ -46,7 +54,12 @@ export const useMutationsTable = (
     const mutation = mutations[index];
     if (mutation === undefined) return;
 
-    if (mutation.kind !== "HeaderRemove" && mutation.kind !== "CookieRemove") {
+    if (
+      mutation.kind !== "HeaderRemove" &&
+      mutation.kind !== "CookieRemove" &&
+      mutation.kind !== "QueryRemove" &&
+      mutation.kind !== "BodyParamRemove"
+    ) {
       mutation.value = value;
     }
 
@@ -81,11 +94,25 @@ export const useMutationsTable = (
     ) {
       return mutation.cookie;
     }
+    if (
+      mutation.kind === "QueryAdd" ||
+      mutation.kind === "QueryRemove" ||
+      mutation.kind === "QueryReplace" ||
+      mutation.kind === "BodyParamSet" ||
+      mutation.kind === "BodyParamRemove"
+    ) {
+      return mutation.param;
+    }
     return mutation.header;
   };
 
   const getValue = (mutation: Mutation): string => {
-    if (mutation.kind === "HeaderRemove" || mutation.kind === "CookieRemove") {
+    if (
+      mutation.kind === "HeaderRemove" ||
+      mutation.kind === "CookieRemove" ||
+      mutation.kind === "QueryRemove" ||
+      mutation.kind === "BodyParamRemove"
+    ) {
       return "-";
     }
     return mutation.value;
